@@ -3,8 +3,6 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import ModelViewer from '../ModelViewer';
 
-const API_URL = process.env.REACT_APP_API_URL || 'https://backend-3dhub.onrender.com';
-
 export default function ModelProfile() {
   const { id } = useParams();
   const [model, setModel] = useState(null);
@@ -18,7 +16,7 @@ export default function ModelProfile() {
       .then(res => setModel(res.data))
       .catch(err => console.error("Error loading model profile:", err));
   }, [id]);
-  
+
   return (
     <div style={{ minHeight: '100vh', padding: '40px 20px'}}>
       <div style={{ maxWidth: '1000px', margin: '0 auto', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,0.4)' }}>
