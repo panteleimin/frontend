@@ -8,26 +8,36 @@ export default function AllPages({ search, user, setUser }) {
   const [models, setModels] = useState([]);
 
   useEffect(() => {
-    axios.get(`/api/models?search=${search}`)
-      .then(res => setModels(res.data))
+    axios.get('/api/models', { params: { search: search || '' } })
+      .then(res => setModels(Array.isArray(res.data) ? res.data : []))
       .catch(err => console.error(err));
   }, [search]);
 
   const handleSaveToggle = async (modelId) => {
-    if (!user) {
+    const activeUserId = user?.userId ?? user?.id;
+    if (!user || !activeUserId) {
       alert("Please log in to save models!");
+      return;
+    }
+
+    if (!modelId) {
+      console.error("Missing modelId for save-model");
       return;
     }
     
     try {
-      const res = await axios.post(`/api/users/${user.userId || user._id}/save-model`, {
-        modelId: modelId
+      const res = await axios.post(`/api/users/${activeUserId}/save-model`, {
+        modelId: Number(modelId)
       });
-      
-      const updatedUser = { ...user, savedModels: res.data.savedModels };
+
+      const serverUser = res.data?.user || {};
+      const updatedUser = {
+        ...user,
+        ...serverUser,
+        savedModels: res.data?.savedModels ?? serverUser.savedModels ?? user.savedModels ?? []
+      };
       setUser(updatedUser);
       localStorage.setItem('user', JSON.stringify(updatedUser));
-      
     } catch (err) {
       console.error("Save error", err);
     }
@@ -41,16 +51,18 @@ export default function AllPages({ search, user, setUser }) {
           <h3>No models found</h3>
         ) : (
           models.map(m => {
-            const isSaved = user?.savedModels?.includes(m._id);
+            const modelId = m.id ?? m._id;
+            const savedList = Array.isArray(user?.savedModels) ? user.savedModels : [];
+            const isSaved = modelId != null && savedList.includes(modelId);
 
             return (
-              <div key={m._id} className="model-card" style={{ width: '300px' }}>
+              <div key={modelId ?? m.title} className="model-card" style={{ width: '300px' }}>
                 <h3 style={{ margin: '0 0 10px 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {m.title}
                 </h3>
                 
                 <button 
-                  onClick={() => handleSaveToggle(m._id)}
+                  onClick={() => handleSaveToggle(modelId)}
                   style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '0 0 10px 0' }}
                 >
                   <Bookmark 
@@ -66,11 +78,13 @@ export default function AllPages({ search, user, setUser }) {
                 
                 <p style={{ fontSize: '14px', color: 'gray' }}>{m.description}</p>
                 
-                <Link to={`/model/${m._id}`}>
-                  <button style={{ width: '100%', background: '#3b82f6', color: 'white', padding: '10px', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>
-                    View model
-                  </button>
-                </Link>
+                {modelId != null && (
+                  <Link to={`/model/${modelId}`}>
+                    <button style={{ width: '100%', background: '#3b82f6', color: 'white', padding: '10px', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>
+                      View model
+                    </button>
+                  </Link>
+                )}
               </div>
             );
           })
