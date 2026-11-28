@@ -8,11 +8,7 @@ export default function ModelProfile() {
   const [model, setModel] = useState(null);
 
   useEffect(() => {
-    if (!id || id === 'undefined' || Number.isNaN(Number(id))) {
-      return;
-    }
-
-    axios.get(`${API_URL}/api/models/${id}`)
+    axios.get(`/api/models/${id}`)
       .then(res => setModel(res.data))
       .catch(err => console.error("Error loading model profile:", err));
   }, [id]);
