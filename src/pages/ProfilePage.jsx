@@ -32,16 +32,16 @@ export default function ProfilePage({ user }) {
     }
   }, [user]);
 
-  const handleDelete = async (modelid) => {
-    const isconfirm = window.confirm('Are you sure about deleting?');
-    if (isconfirm){
-      try{
-        await axios.delete(`/api/models/${modelid}`);
-        setMyModels(prev => prev.filter(m => m._id !== modelid));
-      } 
-      catch(err) {
-        console.error('Error while deleting', err);
-      }
+  const handleDelete = async (modelId) => {
+    if (!modelId) return;
+    const isConfirm = window.confirm('Are you sure about deleting?');
+    if (!isConfirm) return;
+
+    try {
+      await axios.delete(`/api/models/${modelId}`);
+      setMyModels(prev => prev.filter(m => (m.id ?? m._id) !== modelId));
+    } catch (err) {
+      console.error('Error while deleting', err);
     }
   };
 
@@ -149,30 +149,47 @@ export default function ProfilePage({ user }) {
                 {activeTab === 'my' ? 'You have not uploaded any models yet.' : 'You have not bookmarked anything yet.'}
               </p>
             ) : (
-              displayModels.map(m => (
-                <div key={m._id} className="model-card" style={{ width: '300px', paddingBottom: '15px' }}>
-                  <h3 style={{ margin: '0 0 10px 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.title}</h3>
-              
-                  <div style={{ height: '200px', backgroundColor: '#000', borderRadius: '8px', marginBottom: '10px' }}>
-                    <ModelViewer url={m.fileUrl} />
-                  </div>
-              
-                  <div style={{display: 'flex', justifyContent: 'space-between'}}>
-                    {activeTab === 'my' ? (
-                      <>
-                        <Link to={`/update/${m._id}`}><button style={{background: '#105fb9', color: 'white', border: 'none', borderRadius: '4px', padding: '5px 10px', cursor: 'pointer'}}>Edit</button></Link>
-                        <button onClick={() => handleDelete(m._id)} style={{background: '#ef4444', color: 'white', border: 'none', borderRadius: '4px', padding: '5px 10px', cursor: 'pointer'}}>Delete</button>
-                      </>
-                    ) : (
-                      <Link to={`/model/${m._id}`} style={{ width: '100%' }}>
-                        <button style={{width: '100%', background: '#3b82f6', color: 'white', border: 'none', borderRadius: '4px', padding: '8px', cursor: 'pointer'}}>
-                          View page
-                        </button>
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              ))
+              displayModels.map(m => {
+  const modelId = m.id ?? m._id;
+
+  return (
+    <div key={modelId ?? m.title} className="model-card" style={{ width: '300px', paddingBottom: '15px' }}>
+      <h3 style={{ margin: '0 0 10px 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.title}</h3>
+
+      <div style={{ height: '200px', backgroundColor: '#000', borderRadius: '8px', marginBottom: '10px' }}>
+        <ModelViewer url={m.fileUrl} />
+      </div>
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+        {activeTab === 'my' ? (
+          <>
+            {modelId != null && (
+              <Link to={`/update/${modelId}`}>
+                <button style={{ background: '#105fb9', color: 'white', border: 'none', borderRadius: '4px', padding: '5px 10px', cursor: 'pointer' }}>
+                  Edit
+                </button>
+              </Link>
+            )}
+            <button
+              onClick={() => handleDelete(modelId)}
+              style={{ background: '#ef4444', color: 'white', border: 'none', borderRadius: '4px', padding: '5px 10px', cursor: 'pointer' }}
+            >
+              Delete
+            </button>
+          </>
+        ) : (
+          modelId != null && (
+            <Link to={`/model/${modelId}`} style={{ width: '100%' }}>
+              <button style={{ width: '100%', background: '#3b82f6', color: 'white', border: 'none', borderRadius: '4px', padding: '8px', cursor: 'pointer' }}>
+                View page
+              </button>
+            </Link>
+          )
+        )}
+      </div>
+    </div>
+  );
+})
             )}
           </div>
       
