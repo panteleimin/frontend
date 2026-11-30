@@ -9,27 +9,40 @@ export default function UpdatePage({ user }) {
   const [description, setDescription] = useState('');
   const [file, setFile] = useState(null);
 
+  const isValidId = Boolean(id && id !== 'undefined' && !Number.isNaN(Number(id)));
+
   useEffect(() => {
+    if (!isValidId) {
+      return;
+    }
+
     axios.get(`/api/models/${id}`)
       .then(res => {
         setTitle(res.data.title || '');
         setDescription(res.data.description || '');
       })
       .catch(err => console.error("Error loading model:", err));
-  }, [id]);
-  
+  }, [id, isValidId]);
+
   const handleUpdate = async (e) => {
     e.preventDefault();
+    if (!isValidId) {
+      alert('Invalid model ID!');
+      return;
+    }
+
     const formData = new FormData();
     formData.append('title', title);
     formData.append('description', description);
     if (file) formData.append('modelFile', file);
-    if (user?.userId) formData.append('userId', user.userId); 
+
+    const activeUserId = user?.userId ?? user?.id;
+    if (activeUserId) {
+      formData.append('userId', activeUserId);
+    }
 
     try {
-      await axios.put(`/api/models/${id}`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      await axios.put(`/api/models/${id}`, formData);
       alert('The model has been successfully updated!');
       navigate('/profile');
     } catch (err) {
@@ -44,8 +57,8 @@ export default function UpdatePage({ user }) {
       <form onSubmit={handleUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         <input type="text" placeholder="Model name" value={title} onChange={e => setTitle(e.target.value)} required style={{ padding: '10px' }} />
         <input type="text" placeholder="Brief description" value={description} onChange={e => setDescription(e.target.value)} style={{ padding: '10px' }} />
-        <input type="file" accept=".glb,.gltf" onChange={e => setFile(e.target.files[0])} style={{ padding: '10px' }} />
-        <p style={{fontSize: '12px', color: 'gray', margin: '-10px 0 0 0'}}>Leave the file field empty if you don't want to change the 3D model itself.</p>
+        <input type="file" accept=".glb,.gltf" onChange={e => setFile(e.target.files?.[0] || null)} style={{ padding: '10px' }} />
+        <p style={{ fontSize: '12px', color: 'gray', margin: '-10px 0 0 0' }}>Leave the file field empty if you don't want to change the 3D model itself.</p>
         <button type="submit" style={{ padding: '10px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Save changes</button>
       </form>
     </div>
