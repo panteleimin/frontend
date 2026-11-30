@@ -12,17 +12,17 @@ export default function UpdatePage({ user }) {
   const isValidId = Boolean(id && id !== 'undefined' && !Number.isNaN(Number(id)));
 
   useEffect(() => {
-    if (!isValidId) {
-      return;
-    }
+  if (!id || id === 'undefined' || Number.isNaN(Number(id))) {
+    return;
+  }
 
-    axios.get(`/api/models/${id}`)
-      .then(res => {
-        setTitle(res.data.title || '');
-        setDescription(res.data.description || '');
-      })
-      .catch(err => console.error("Error loading model:", err));
-  }, [id, isValidId]);
+  axios.get(`/api/models/${id}`)
+    .then(res => {
+      setTitle(res.data.title || '');
+      setDescription(res.data.description || '');
+    })
+    .catch(err => console.error("Error loading model:", err));
+}, [id]);
 
   const handleUpdate = async (e) => {
     e.preventDefault();
