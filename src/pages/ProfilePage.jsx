@@ -150,7 +150,7 @@ export default function ProfilePage({ user }) {
               </p>
             ) : (
               displayModels.map(m => {
-  const modelId = m.id ?? m._id;
+  const modelId = m.id || m._id;
 
   return (
     <div key={modelId ?? m.title} className="model-card" style={{ width: '300px', paddingBottom: '15px' }}>
