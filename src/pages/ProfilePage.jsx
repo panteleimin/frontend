@@ -4,13 +4,23 @@ import axios from 'axios';
 import ModelViewer from '../ModelViewer';
 import { Bookmark, Grid, Briefcase, Upload, Download, CheckCircle, Clock, User } from 'lucide-react';
 
-const getEntityId = (obj) => obj?.id ?? obj?.userId ?? obj?._id ?? null;
+const getEntityId = (obj) => {
+  if (obj == null) return null;
+  if (typeof obj === 'number' || typeof obj === 'string') return obj;
+  return obj.id ?? obj.userId ?? obj._id ?? obj.workerId ?? obj.customerId ?? null;
+};
 
 const isValidNumericId = (val) => {
   if (val === null || val === undefined || val === '' || val === 'undefined') return false;
   const num = Number(val);
   return Number.isFinite(num) && num > 0;
 };
+
+const normalizeStatus = (status) =>
+  String(status ?? '')
+    .trim()
+    .toLowerCase()
+    .replaceAll('_', '-');
 
 export default function ProfilePage({ user }) {
   const [myModels, setMyModels] = useState([]);
@@ -27,7 +37,7 @@ export default function ProfilePage({ user }) {
   useEffect(() => {
     if (!user || !isValidNumericId(activeUserId)) return;
 
-    axios.get(`/api/models`, { params: { userId: activeUserId } })
+    axios.get('/api/models', { params: { userId: activeUserId } })
       .then(res => setMyModels(Array.isArray(res.data) ? res.data : []))
       .catch(err => console.error("Error (own):", err));
 
@@ -53,6 +63,7 @@ export default function ProfilePage({ user }) {
     try {
       await axios.delete(`/api/models/${numericId}`);
       setMyModels(prev => prev.filter(m => String(getEntityId(m)) !== String(numericId)));
+      setSavedModels(prev => prev.filter(m => String(getEntityId(m)) !== String(numericId)));
     } catch (err) {
       console.error('Error while deleting', err);
     }
@@ -231,11 +242,22 @@ export default function ProfilePage({ user }) {
           ) : (
             myOrders.map(order => {
               const orderId = getEntityId(order);
-              const customerId = getEntityId(order.customer);
-              const workerId = getEntityId(order.worker);
+              const customerId = getEntityId(order.customer ?? order.customerId);
+              const workerId = getEntityId(order.worker ?? order.workerId);
 
-              const isCustomer = activeUserId != null && customerId != null && String(activeUserId) === String(customerId);
-              const isWorker = activeUserId != null && workerId != null && String(activeUserId) === String(workerId);
+              const isCustomer =
+                activeUserId != null &&
+                customerId != null &&
+                String(activeUserId) === String(customerId);
+
+              const isWorker =
+                activeUserId != null &&
+                workerId != null &&
+                String(activeUserId) === String(workerId);
+
+              const status = normalizeStatus(order.status);
+              const isInProgress = status === 'in-progress';
+              const isCompleted = status === 'completed';
 
               return (
                 <div
@@ -244,7 +266,7 @@ export default function ProfilePage({ user }) {
                     background: '#1e293b',
                     padding: '20px',
                     borderRadius: '12px',
-                    borderLeft: `4px solid ${order.status === 'completed' ? '#10b981' : '#f59e0b'}`
+                    borderLeft: `4px solid ${isCompleted ? '#10b981' : '#f59e0b'}`
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '15px' }}>
@@ -255,11 +277,11 @@ export default function ProfilePage({ user }) {
                         borderRadius: '20px',
                         fontSize: '12px',
                         fontWeight: 'bold',
-                        background: order.status === 'completed' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)',
-                        color: order.status === 'completed' ? '#10b981' : '#f59e0b'
+                        background: isCompleted ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)',
+                        color: isCompleted ? '#10b981' : '#f59e0b'
                       }}
                     >
-                      {order.status === 'completed' ? 'Completed' : 'In progress'}
+                      {isCompleted ? 'Completed' : 'In progress'}
                     </span>
                   </div>
 
@@ -272,7 +294,7 @@ export default function ProfilePage({ user }) {
                     <span>Role: {isCustomer ? 'I am the Customer' : 'I am the Executor'}</span>
                   </div>
 
-                  {isWorker && order.status === 'in-progress' && (
+                  {isWorker && isInProgress && (
                     <div style={{ background: '#0f172a', padding: '15px', borderRadius: '8px', border: '1px dashed #475569' }}>
                       <p style={{ margin: '0 0 10px 0', fontWeight: 'bold', color: '#60a5fa' }}>Здати роботу:</p>
                       <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -307,7 +329,7 @@ export default function ProfilePage({ user }) {
                     </div>
                   )}
 
-                  {order.status === 'completed' && (
+                  {isCompleted && (
                     <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '15px', borderRadius: '8px', display: 'flex', gap: '10px', alignItems: 'center' }}>
                       <CheckCircle size={20} color="#10b981" />
                       <span style={{ color: '#e2e8f0' }}>The work is complete! The files are ready:</span>
