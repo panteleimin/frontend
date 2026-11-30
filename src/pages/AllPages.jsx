@@ -26,9 +26,17 @@ export default function AllPages({ search, user, setUser }) {
     }
     
     try {
+      
+      const numericModelId = Number(modelId);
+      if (!Number.isFinite(numericModelId) || numericModelId <= 0) {
+        console.error("Invalid modelId:", modelId);
+        return;
+      }
+
       const res = await axios.post(`/api/users/${activeUserId}/save-model`, {
-        modelId: Number(modelId)
+        modelId: numericModelId
       });
+
 
       const serverUser = res.data?.user || {};
       const updatedUser = {
