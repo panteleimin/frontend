@@ -7,7 +7,7 @@ const categories = [
   {id: 'characters', label: 'Characters'},
   {id: 'architecture', label: 'Architecture'},
   {id: 'interior', label: 'Interior'},
-  {id: 'props', label: 'props'}
+  {id: 'props', label: 'Props'}
 ]
 
 export default function HomePage() {
