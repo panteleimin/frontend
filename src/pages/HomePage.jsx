@@ -36,7 +36,7 @@ export default function HomePage() {
         <span style={{marginRight: '20px', marginLeft: '5px'}}>Categories: </span>
         {categories.map((category)=>(
           <button onClick={() => setActiveCategory(category.id)} key={category.id}
-          style={{borderRadius: '40px',background: activeCategory === category.id ? 'black' : 'transparent'}}>
+          style={{fontSize: '20px', borderRadius: '40px',background: activeCategory === category.id ? 'black' : 'transparent'}}>
             {category.label}</button>
         ))}
       </div>
