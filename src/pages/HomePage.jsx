@@ -27,18 +27,18 @@ export default function HomePage() {
       <div class = "nav-pages">
         <span style={{color: 'White', marginRight: '20px', marginLeft: '5px'}}>Cattegories: </span>
         <button onClick={setActiveCategory('all')}
-        style={{color: white, borderRadius: '40px',background: activeCategory === 'all' ? 'black' : 'trnasparent'}}>All</button>
+        style={{borderRadius: '40px',background: activeCategory === 'all' ? 'black' : 'trnasparent'}}>All</button>
         <button onClick={setActiveCategory('architecture')}
-        style={{color: white, borderRadius: '40px',
+        style={{borderRadius: '40px',
         background: activeCategory === 'architecture' ? 'black' : 'trnasparent'}}>Architecture</button>
         <button onClick={setActiveCategory('interior')}
-        style={{color: white, borderRadius: '40px',
+        style={{borderRadius: '40px',
         background: activeCategory === 'interior' ? 'black' : 'trnasparent'}}>Interior</button>
         <button onClick={setActiveCategory('characters')}
-        style={{color: white, borderRadius: '40px',
+        style={{borderRadius: '40px',
         background: activeCategory === 'characters' ? 'black' : 'trnasparent'}}>Characters</button>
         <button onClick={setActiveCategory('props')}
-        style={{color: white, borderRadius: '40px',
+        style={{borderRadius: '40px',
         background: activeCategory === 'props' ? 'black' : 'trnasparent'}}>Props</button></div>
     </div>
   );
