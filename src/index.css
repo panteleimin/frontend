@@ -69,6 +69,10 @@ select {
   border-radius: 40px;
 }
 
+option {
+  background: linear-gradient(to right, var(--btn-grad-start), var(--btn-grad-end));
+}
+
 .maintext{
   color: var(--btn-grad-end);
 }
