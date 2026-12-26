@@ -7,7 +7,7 @@ const categories = [
   {id: 'characters', label: 'Characters'},
   {id: 'props', label: 'Props'},
   {id: 'furniture', label: 'Furniture'},
-  {id: 'technique', label: 'Technique'}
+  {id: 'technique', label: 'Technique'},
   {id: 'architecture', label: 'Architecture'},
   {id: 'interior', label: 'Interior'},
   {id: 'exterior', label: 'Exterior'},
