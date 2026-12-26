@@ -1,6 +1,7 @@
 import React from 'react';
 import ModelViewer from '../ModelViewer'; 
 import { useState } from 'react';
+import PageOfModels from './PageOfModels';
 
 const categories = [
   {id: 'all', label: 'All'},
@@ -43,7 +44,7 @@ export default function HomePage() {
             {category.label}</button>
         ))}
       </div>
-      <AllPages user={user} setUser={setUser} />
+      <PageOfModels user={user} setUser={setUser} />
     </div>
   );
 }
