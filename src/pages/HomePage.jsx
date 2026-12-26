@@ -33,7 +33,7 @@ export default function HomePage() {
           <ModelViewer url="/mainmodel/Meshy_AI_Prismatic_Crystal_Dra_0513165102_texture.glb" />        </div>
       </div>
       <div className = "nav-pages">
-        <span style={{marginRight: '20px', marginLeft: '5px'}}>Categories: </span>
+        <span>Categories: </span>
         {categories.map((category)=>(
           <button onClick={() => setActiveCategory(category.id)} key={category.id}
           style={{fontSize: '20px', borderRadius: '40px',background: activeCategory === category.id ? 'black' : 'transparent'}}>
