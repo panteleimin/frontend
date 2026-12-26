@@ -14,10 +14,19 @@ const categories = [
   {id: 'exterior', label: 'Exterior'},
 ]
 
+function getInitialUser() {
+  try {
+    const raw = localStorage.getItem('user');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function HomePage() {
 
   const [activeCategory, setActiveCategory] = useState('all');
-  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')) || null);
+  const [user, setUser] = useState(getInitialUser);
   return (
     <div>
       <div className='hometop'>
