@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import ModelViewer from '../ModelViewer';
@@ -8,6 +8,7 @@ import { Bookmark } from 'lucide-react';
 export default function PageOfModels({ user, setUser }) {
   const [models, setModels] = useState([]);
   const [search, setSearch] = useState('');
+  const [sortModels, setSortModels] = useState('default');
 
   useEffect(() => {
     axios
@@ -15,6 +16,16 @@ export default function PageOfModels({ user, setUser }) {
       .then((res) => setModels(Array.isArray(res.data) ? res.data : []))
       .catch((err) => console.error(err));
   }, [search]);
+
+  const sortedModels = useMemo(()=>{
+    if (sortModels === 'default') return models;
+    return [...models].sort((a, b) => {
+      const titleA = String(a?.title ?? '');
+      const titleB = String(b?.title ?? '');
+      const cmp = titleA.localeCompare(titleB, undefined, { sensitivity: 'base' });
+      return sortOrder === 'asc' ? cmp : -cmp;
+    });
+  }, [models, sortOrder]);
 
   const handleSaveToggle = async (modelId) => {
     const activeUserId = user?.userId ?? user?.id;
@@ -64,11 +75,17 @@ export default function PageOfModels({ user, setUser }) {
       />
         </div>
 
+        <select value={sortModels} onChange={(e)=>(setSortModels(e.target.value))} aria-label='Sort by name'>
+            <option value='default'>Sorted: default</option>
+            <option value='asc'>Sorted: A-Z</option>
+            <option value='desc'>Sorted: Z-A</option>
+        </select>
+
       <div style={{display: 'flex', flexWrap: 'wrap', gap:  '20px'}}>
-        {models.length === 0 ? (
+        {sortedModels.length === 0 ? (
           <h3>No models</h3>
         ) : (
-          models.map((m) => {
+          sortedModels.map((m) => {
             const modelId = m.id;
             const savedList = Array.isArray(user?.savedModels) ? user.savedModels : [];
             const isSaved =

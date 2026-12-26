@@ -12,6 +12,7 @@ const categories = [
   {id: 'architecture', label: 'Architecture'},
   {id: 'interior', label: 'Interior'},
   {id: 'exterior', label: 'Exterior'},
+  {id: 'others', label: 'Others'}
 ]
 
 function getInitialUser() {
