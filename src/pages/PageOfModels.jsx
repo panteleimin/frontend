@@ -23,7 +23,7 @@ export default function PageOfModels({ user, setUser }) {
       const titleA = String(a?.title ?? '');
       const titleB = String(b?.title ?? '');
       const cmp = titleA.localeCompare(titleB, undefined, { sensitivity: 'base' });
-      return sortOrder === 'asc' ? cmp : -cmp;
+      return sortModels === 'asc' ? cmp : -cmp;
     });
   }, [models, sortOrder]);
 
