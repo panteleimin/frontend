@@ -16,7 +16,7 @@ const categories = [
 export default function HomePage() {
 
   const [activeCategory, setActiveCategory] = useState('all');
-
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')) || null);
   return (
     <div>
       <div className='hometop'>
@@ -43,6 +43,7 @@ export default function HomePage() {
             {category.label}</button>
         ))}
       </div>
+      <AllPages user={user} setUser={setUser} />
     </div>
   );
 }
