@@ -53,16 +53,18 @@ export default function PageOfModels({ user, setUser }) {
   };
 
   return (
-    <div style={{ padding: '20px' }}>
-      <input
+    <div style={{ padding: '20px'}}>
+      <div style={{display: 'flex', justifyContent: 'center'}}>
+        <input style={{}}
         type="text"
         className="search-input"
         placeholder="Searching..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
+        </div>
 
-      <div>
+      <div style={{display: 'flex', flexWrap: 'wrap', gap:  '20px'}}>
         {models.length === 0 ? (
           <h3>No models</h3>
         ) : (
