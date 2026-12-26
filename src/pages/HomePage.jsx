@@ -1,7 +1,6 @@
 import React from 'react';
 import ModelViewer from '../ModelViewer'; 
 import { useState } from 'react';
-import { label } from 'three/tsl';
 
 const categories = [
   {id: 'all', label: 'All'},
@@ -35,11 +34,11 @@ export default function HomePage() {
       </div>
       <div className = "nav-pages">
         <span style={{marginRight: '20px', marginLeft: '5px'}}>Categories: </span>
-        {categories.map((category)=>{
+        {categories.map((category)=>(
           <button onClick={() => setActiveCategory(category.id)} key={category.id}
           style={{borderRadius: '40px',background: activeCategory === category.id ? 'black' : 'transparent'}}>
             {category.label}</button>
-        })}
+        ))}
       </div>
     </div>
   );
