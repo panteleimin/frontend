@@ -141,7 +141,10 @@ input {
 .nav-pages {
   background: linear-gradient(to right, var(--btn-grad-start), var(--btn-grad-end));
   border-radius: 40px;
-  font-size: 16px;
+  font-size: 20px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-around;
 }
 
 
