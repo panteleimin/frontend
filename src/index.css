@@ -70,7 +70,7 @@ select {
 }
 
 select option {
-  background: linear-gradient(to right, var(--btn-grad-start), var(--btn-grad-end));
+  background-color: black;
 }
 
 .maintext{
