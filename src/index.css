@@ -138,6 +138,11 @@ input {
   border: none;
 }
 
+.nav-pages {
+  background: linear-gradient(to right, var(--btn-grad-start), var(--btn-grad-end));
+  border-radius: 40px;
+}
+
 
 @media (max-width: 768px) {
   .navbar {

@@ -20,6 +20,8 @@ export default function HomePage() {
         <div style={{ height: '500px', borderRadius: '8px' }}>
           <ModelViewer url="/mainmodel/Meshy_AI_Prismatic_Crystal_Dra_0513165102_texture.glb" />        </div>
       </div>
+      <div class = "nav-pages"><span>All</span><span>Architecture</span><span>Interior</span><span>Characters</span></div>
+      <AllPages search={search} user={user} setUser={setUser} />
     </div>
   );
 }
