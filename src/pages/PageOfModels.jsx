@@ -25,7 +25,7 @@ export default function PageOfModels({ user, setUser }) {
       const cmp = titleA.localeCompare(titleB, undefined, { sensitivity: 'base' });
       return sortModels === 'asc' ? cmp : -cmp;
     });
-  }, [models, sortOrder]);
+  }, [models, sortModels]);
 
   const handleSaveToggle = async (modelId) => {
     const activeUserId = user?.userId ?? user?.id;
