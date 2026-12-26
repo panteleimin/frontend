@@ -5,9 +5,12 @@ import { useState } from 'react';
 const categories = [
   {id: 'all', label: 'All'},
   {id: 'characters', label: 'Characters'},
+  {id: 'props', label: 'Props'},
+  {id: 'furniture', label: 'Furniture'},
+  {id: 'technique', label: 'Technique'}
   {id: 'architecture', label: 'Architecture'},
   {id: 'interior', label: 'Interior'},
-  {id: 'props', label: 'Props'}
+  {id: 'exterior', label: 'Exterior'},
 ]
 
 export default function HomePage() {
