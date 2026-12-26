@@ -1,6 +1,15 @@
 import React from 'react';
 import ModelViewer from '../ModelViewer'; 
 import { useState } from 'react';
+import { label } from 'three/tsl';
+
+const categories = [
+  {id: 'all', label: 'All'},
+  {id: 'characters', label: 'Characters'},
+  {id: 'architecture', label: 'Architecture'},
+  {id: 'interior', label: 'Interior'},
+  {id: 'props', label: 'props'}
+]
 
 export default function HomePage() {
 
@@ -24,22 +33,14 @@ export default function HomePage() {
         <div style={{ height: '500px', borderRadius: '8px' }}>
           <ModelViewer url="/mainmodel/Meshy_AI_Prismatic_Crystal_Dra_0513165102_texture.glb" />        </div>
       </div>
-      <div class = "nav-pages">
-        <span style={{color: 'White', marginRight: '20px', marginLeft: '5px'}}>Cattegories: </span>
-        <button onClick={setActiveCategory('all')}
-        style={{borderRadius: '40px',background: activeCategory === 'all' ? 'black' : 'trnasparent'}}>All</button>
-        <button onClick={setActiveCategory('architecture')}
-        style={{borderRadius: '40px',
-        background: activeCategory === 'architecture' ? 'black' : 'trnasparent'}}>Architecture</button>
-        <button onClick={setActiveCategory('interior')}
-        style={{borderRadius: '40px',
-        background: activeCategory === 'interior' ? 'black' : 'trnasparent'}}>Interior</button>
-        <button onClick={setActiveCategory('characters')}
-        style={{borderRadius: '40px',
-        background: activeCategory === 'characters' ? 'black' : 'trnasparent'}}>Characters</button>
-        <button onClick={setActiveCategory('props')}
-        style={{borderRadius: '40px',
-        background: activeCategory === 'props' ? 'black' : 'trnasparent'}}>Props</button></div>
+      <div className = "nav-pages">
+        <span style={{marginRight: '20px', marginLeft: '5px'}}>Categories: </span>
+        {categories.map((category)=>{
+          <button onClick={() => setActiveCategory(category.id)} key={category.id}
+          style={{borderRadius: '40px',background: activeCategory === category.id ? 'black' : 'transparent'}}>
+            {category.label}</button>
+        })}
+      </div>
     </div>
   );
 }
